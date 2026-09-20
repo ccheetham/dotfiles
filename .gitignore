@@ -328,3 +328,8 @@ lost+found/
 
 # Autodesk Fusion
 /autodesk-fusion/
+
+# Bazzite
+.steam*
+.nv
+.var

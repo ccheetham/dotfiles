@@ -2,6 +2,8 @@
 # paths to my local tools
 # =============================================================================
 
+[ -f /etc/profile ] && source /etc/profile
+
 ME_PATH=$ME/bin
 ME_PATH+=:$ME_DISTRO_DIR/bin:$ME_PLATFORM_DIR/bin
 

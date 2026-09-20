@@ -4,7 +4,7 @@
 # http://brew.sh/
 # =============================================================================
 
-[[ $ME_OS == osx ]] || return
+hascmd brew || return
 
 export HOMEBREW_HOME=$(brew --prefix)
 # export HOMEBREW_NO_ENV_HINTS=1
