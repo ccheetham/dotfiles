@@ -1,12 +1,9 @@
-theme = catppuccin-frappe.conf
+theme = catppuccin-macchiato.conf
 
 font-family = "IosevkaTerm Nerd Font"
-font-family-italic = "IosevkaTerm Nerd Font Italic"
-font-family-bold = "IosevkaTerm Nerd Font Bold"
-font-family-bold-italic = "IosevkaTerm Nerd Font Bold Italic"
 font-size = 18
 
-window-width = 100
+window-width = 120
 window-height = 28
 
 unfocused-split-opacity = 0.80
