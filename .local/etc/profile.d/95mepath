@@ -18,6 +18,9 @@ fi
 [[ osx == $ME_PS ]] || PATH=/bin:/usr/bin
 [ -f /etc/profile ] && source /etc/profile
 
+# prefer zsh built-in
+unalias which > /dev/null 2<&1
+
 PATH=$ME_PATH:$PATH
 if [[ $ME_MANPATH == :* ]]; then
   ME_MANPATH=${ME_MANPATH[2,-1]}

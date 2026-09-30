@@ -28,32 +28,30 @@ poweroff() {
   sudo $poweroff
 }
 
-systail () {
-  for syslog in /var/log/syslog /var/log/messages /var/log/system.log
-  do
-    if [[ -f $syslog ]]
-    then
+systail() {
+  for syslog in /var/log/syslog /var/log/messages /var/log/system.log; do
+    if [[ -f $syslog ]]; then
       tail -f $syslog
       return
     fi
   done
   echo "do not know how to tail system log on this plaform/host" >&2
-    return 1
-  }
+  return 1
+}
 
 # -----------------------------------------------------------------------------
 # service management
 # -----------------------------------------------------------------------------
 
-if [[ $ME_OS == osx ]] ; then
+if [[ $ME_OS == osx ]]; then
   alias melaunch="launchctl list|grep '\sme\.'"
 fi
 
-if [[ $ME_OS == linux ]] ; then
+if [[ $ME_OS == linux ]]; then
   alias chkconfig='sudo chkconfig'
 fi
 
-if [[ $ME_OS == solaris ]] ; then
+if [[ $ME_OS == solaris ]]; then
   alias svcadm='sudo svcadm'
 fi
 
@@ -61,16 +59,16 @@ fi
 # storage management
 # -----------------------------------------------------------------------------
 
-space () {
+space() {
   echo "Mount (Volume)            Size   Used  Avail   Pct   Filesystem"
   echo "-----------------------  -----  -----  -----  ----   ----------------"
   format="%-23s  %5s  %5s  %5s  %4s   %s"
-  if [[ $ME_OS == osx ]] ; then
+  if [[ $ME_OS == osx ]]; then
     for fs in /Volumes/*; do
       [[ "$fs" == *.localsnapshots ]] && continue
-      df -Hl "$fs" | tail -1 | \
+      df -Hl "$fs" | tail -1 |
         awk '{printf "'$format'\n", $9, $2, $3, $4, $5, $1}'
-      done
+    done
   fi
 }
 
@@ -78,7 +76,7 @@ space () {
 # process management
 # -----------------------------------------------------------------------------
 
-if [[ $ME_OS == osx ]] ; then
+if [[ $ME_OS == osx ]]; then
   alias top='top -o cpu'
 fi
 
@@ -103,6 +101,10 @@ if [[ $(id -u) != 0 ]]; then
       ;;
     linux)
       case $ME_DISTRO_FLAVOR in
+        arch)
+          alias pacman='sudo pacman'
+          alias pm='pacman'
+          ;;
         centos | redhat)
           alias yum='sudo yum'
           alias systemctl='sudo systemctl'
@@ -141,7 +143,7 @@ fi
 case $ME_DISTRO_FLAVOR in
   debian | ubuntu)
     purge_kernel() {
-      if [[ $# != 1 ]] ; then
+      if [[ $# != 1 ]]; then
         echo usage: $0 version >&2
         return 1
       fi
@@ -149,7 +151,7 @@ case $ME_DISTRO_FLAVOR in
       sudo dpkg --purge linux-image-$version linux-image-extra-$version
       sudo dpkg --configure --pending
     }
-  ;;
+    ;;
 esac
 
 # vim: ft=zsh et

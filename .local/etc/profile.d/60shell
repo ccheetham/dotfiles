@@ -43,8 +43,6 @@ function rd() {
 
 alias cls='clear'
 
-unalias which > /dev/null 2<&1
-
 function scratch() {
   local do_init=false
   while getopts ":hi" opt ; do
