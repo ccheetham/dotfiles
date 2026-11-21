@@ -1,7 +1,7 @@
 if (Test-Path env:HOME) {
-    $profileDir = "$env:HOME\etc\profile.d"
+    $profileDir = "$env:HOME\.local\etc\profile.d"
 } else {
-    $profileDir = "$env:USERPROFILE\etc\profile.d"
+    $profileDir = "$env:USERPROFILE\.local\etc\profile.d"
 }
 
 
