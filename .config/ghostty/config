@@ -2,3 +2,5 @@ config-file = path
 config-file = appearance
 config-file = keybinds
 config-file = mouse
+
+# vim: ft=ghostty

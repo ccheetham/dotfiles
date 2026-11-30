@@ -1,2 +1,4 @@
 working-directory = home
 window-inherit-working-directory = false
+
+# vim: ft=ghostty

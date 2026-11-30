@@ -7,3 +7,5 @@ window-width = 120
 window-height = 28
 
 unfocused-split-opacity = 0.80
+
+# vim: ft=ghostty
