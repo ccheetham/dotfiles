@@ -29,14 +29,7 @@ poweroff() {
 }
 
 systail() {
-  for syslog in /var/log/syslog /var/log/messages /var/log/system.log; do
-    if [[ -f $syslog ]]; then
-      tail -f $syslog
-      return
-    fi
-  done
-  echo "do not know how to tail system log on this plaform/host" >&2
-  return 1
+  log stream --predicate 'process == "kernel"'
 }
 
 # -----------------------------------------------------------------------------
